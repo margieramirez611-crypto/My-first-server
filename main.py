@@ -1,7 +1,3 @@
-from fastapi import FastAPI
-
-app = FastAPI()
-
 from fastapi import FastAPI, Response
 import qrcode
 import io
@@ -27,6 +23,3 @@ def make_qr(data: str = "https://google.com", size: int = 10):
     img.save(buffer, format="PNG")
     return Response(content=buffer.getvalue(), media_type="image/png")
 
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
